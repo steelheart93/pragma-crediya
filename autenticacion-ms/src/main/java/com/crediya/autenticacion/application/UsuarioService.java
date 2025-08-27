@@ -1,7 +1,7 @@
 package com.crediya.autenticacion.application;
 
 import com.crediya.autenticacion.domain.model.Usuario;
-import com.crediya.autenticacion.domain.ports.UsuarioRepository;
+import com.crediya.autenticacion.domain.repository.UsuarioRepository;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
@@ -15,7 +15,7 @@ public class UsuarioService {
 
     public Mono<Usuario> crearUsuario(Usuario usuario) {
         return usuarioRepository.buscarPorCorreo(usuario.getCorreoElectronico())
-                .flatMap(existing -> Mono.error(new IllegalArgumentException("El usuario ya existe con ese correo")))
+                .flatMap(existing -> Mono.<Usuario>error(new IllegalArgumentException("El usuario ya existe con ese correo")))
                 .switchIfEmpty(Mono.defer(() -> usuarioRepository.guardar(usuario)));
     }
 
