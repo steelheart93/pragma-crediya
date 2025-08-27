@@ -2,9 +2,11 @@ package com.crediya.autenticacion.application;
 
 import com.crediya.autenticacion.domain.model.Usuario;
 import com.crediya.autenticacion.domain.repository.UsuarioRepository;
+import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
+@Service
 public class UsuarioService {
 
     private final UsuarioRepository usuarioRepository;
