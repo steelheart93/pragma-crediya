@@ -1,9 +1,12 @@
 package com.crediya.autenticacion.infrastructure.controller;
 
-import com.crediya.autenticacion.domain.model.Usuario;
 import com.crediya.autenticacion.application.UsuarioService;
+import com.crediya.autenticacion.domain.model.Usuario;
 import com.crediya.autenticacion.infrastructure.controller.dto.UsuarioDTO;
+import com.crediya.autenticacion.infrastructure.controller.mapper.UsuarioMapper;
 import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
@@ -19,40 +22,18 @@ public class UsuarioController {
     }
 
     @PostMapping
-    public Mono<UsuarioDTO> crearUsuario(@Valid @RequestBody UsuarioDTO dto) {
-        Usuario usuario = new Usuario(
-                dto.nombres(),
-                dto.apellidos(),
-                dto.fechaNacimiento(),
-                dto.direccion(),
-                dto.telefono(),
-                dto.correoElectronico(),
-                dto.salarioBase()
-        );
+    public Mono<ResponseEntity<UsuarioDTO>> crearUsuario(@Valid @RequestBody UsuarioDTO dto) {
+        Usuario usuario = UsuarioMapper.toDomain(dto);
 
         return usuarioService.crearUsuario(usuario)
-                .map(u -> new UsuarioDTO(
-                        u.getNombres(),
-                        u.getApellidos(),
-                        u.getFechaNacimiento(),
-                        u.getDireccion(),
-                        u.getTelefono(),
-                        u.getCorreoElectronico(),
-                        u.getSalarioBase()
-                ));
+                .map(u -> ResponseEntity
+                        .status(HttpStatus.CREATED)
+                        .body(UsuarioMapper.toDTO(u)));
     }
 
     @GetMapping
     public Flux<UsuarioDTO> listarUsuarios() {
         return usuarioService.listarUsuarios()
-                .map(u -> new UsuarioDTO(
-                        u.getNombres(),
-                        u.getApellidos(),
-                        u.getFechaNacimiento(),
-                        u.getDireccion(),
-                        u.getTelefono(),
-                        u.getCorreoElectronico(),
-                        u.getSalarioBase()
-                ));
+                .map(UsuarioMapper::toDTO);
     }
 }

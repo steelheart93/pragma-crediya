@@ -7,7 +7,8 @@ import org.springframework.boot.test.autoconfigure.web.reactive.AutoConfigureWeb
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.web.reactive.server.WebTestClient;
 
-@SpringBootTest(classes = AutenticacionMsApplication.class, webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@SpringBootTest(classes = AutenticacionMsApplication.class,
+        webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @AutoConfigureWebTestClient
 class UsuarioControllerTest {
 
@@ -16,22 +17,22 @@ class UsuarioControllerTest {
 
     @Test
     void crearUsuario_endpointDebeRetornar201() {
-        String jsonUsuario = """
-        {
-          "nombres": "Ana",
-          "apellidos": "Gómez",
-          "fechaNacimiento": "1995-08-20",
-          "direccion": "Calle Falsa 123",
-          "telefono": "3009876543",
-          "correoElectronico": "ana@test.com",
-          "ingresos": 1800.0
-        }
-        """;
+        String requestJson = """
+            {
+              "nombres": "Ana",
+              "apellidos": "Gómez",
+              "fechaNacimiento": "1990-05-10",
+              "direccion": "Calle 123",
+              "telefono": "3001234567",
+              "correoElectronico": "ana@test.com",
+              "salarioBase": 2500000
+            }
+            """;
 
         webTestClient.post()
                 .uri("/usuarios")
-                .bodyValue(jsonUsuario)
                 .header("Content-Type", "application/json")
+                .bodyValue(requestJson)
                 .exchange()
                 .expectStatus().isCreated()
                 .expectBody()
