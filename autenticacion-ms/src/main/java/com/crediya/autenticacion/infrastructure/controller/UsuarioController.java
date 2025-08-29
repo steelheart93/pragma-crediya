@@ -1,8 +1,9 @@
 package com.crediya.autenticacion.infrastructure.controller;
 
 import com.crediya.autenticacion.domain.model.Usuario;
-import com.crediya.autenticacion.application.UsuarioService; // ✅ corregido
+import com.crediya.autenticacion.application.UsuarioService;
 import com.crediya.autenticacion.infrastructure.controller.dto.UsuarioDTO;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
@@ -18,7 +19,7 @@ public class UsuarioController {
     }
 
     @PostMapping
-    public Mono<UsuarioDTO> crearUsuario(@RequestBody UsuarioDTO dto) {
+    public Mono<UsuarioDTO> crearUsuario(@Valid @RequestBody UsuarioDTO dto) {
         Usuario usuario = new Usuario(
                 dto.nombres(),
                 dto.apellidos(),
